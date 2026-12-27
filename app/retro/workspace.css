@@ -205,8 +205,6 @@
 .desk-panel > header button:hover { background: white; }
 .readme-body { padding: 17px 19px; }
 .readme-body p { line-height: 1.5; color: #efedf8; }
-.readme-body p + p { margin-top: 6px; }
-.readme-body p strong { color: #98e2ff; font-weight: 650; }
 .readme-impact {
   display: grid;
   grid-template-columns: 1.24fr 1fr auto;

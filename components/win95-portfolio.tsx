@@ -525,7 +525,7 @@ function DeskMenu({
   );
 }
 
-export function Win95Portfolio() {
+export function Win95Portfolio({ readme }: { readme: string }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [menu, setMenu] = useState(false);
   const [maximized, setMaximized] = useState(false);
@@ -639,7 +639,7 @@ export function Win95Portfolio() {
         <div className={"desktop-area" + (hidden ? " is-desktop" : "")} inert={menu}>
           <div hidden={!hidden}>
             <DesktopScene scene={scene} setScene={setScene} paused={paused} setPaused={setPaused}>
-              <Workspace nav={nav} selection={preview} select={setPreview} />
+              <Workspace readme={readme} nav={nav} selection={preview} select={setPreview} />
             </DesktopScene>
           </div>
           <div
@@ -786,7 +786,8 @@ export function Win95Portfolio() {
   );
 }
 
-function Workspace({ nav, selection, select }: {
+function Workspace({ readme, nav, selection, select }: {
+  readme: string;
   nav: (id: Screen) => void;
   selection: number;
   select: (index: number) => void;
@@ -824,8 +825,7 @@ function Workspace({ nav, selection, select }: {
         </nav>
         <DesktopPanel id="readme" title="README.txt" icon={FileText}>
           <div className="readme-body">
-            <p>I’m an <strong>{digit.role}</strong> at {digit.co}.</p>
-            <p>I turn business requirements into shipped features on large-scale insurance systems and design and ship my own products using AI-assisted development.</p>
+            <p>{readme}</p>
             <a className="readme-impact" href="#digit">
               <span><strong>40%</strong> fewer post-release defects</span>
               <span><strong>30%</strong> less manual work</span>
