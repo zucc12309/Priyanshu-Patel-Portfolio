@@ -34,7 +34,7 @@ export function Contact() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name || "a visitor"}` }),
       });
-      if (!res.ok) throw new Error("failed");
+      if (!res.ok || String((await res.json()).success) !== "true") throw new Error("failed");
       setStatus("sent");
       form.reset();
     } catch {
@@ -45,14 +45,14 @@ export function Contact() {
   return (
     <section id="contact" data-theme="dark" className="relative scroll-mt-0 bg-obsidian text-paper">
       <div className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-20 sm:px-8 md:pt-28 lg:px-12">
-        <p className="label text-paper/55">(03) Contact</p>
+        <p className="label text-paper/55">Contact · Bengaluru, India</p>
         <h2 className="mt-4 max-w-[12ch] font-serif text-[clamp(56px,9vw,148px)] leading-[0.86] tracking-[-0.035em]">
           Let&apos;s talk about <span className="italic text-signal">product.</span>
         </h2>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-2">
           <div>
-            <p className="max-w-md text-lg leading-relaxed text-paper/75">I&apos;m looking for product management and AI product roles where business analysis and shipping meet.</p>
+            <p className="max-w-md text-lg leading-relaxed text-paper/75">I’m open to opportunities in business analysis, product management and technology. I’d love to hear about a role or collaboration.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={`mailto:${profile.email}`} className="font-serif text-[clamp(24px,3.2vw,40px)] italic underline decoration-paper/30 underline-offset-8 transition-colors hover:decoration-signal">
                 {profile.email}

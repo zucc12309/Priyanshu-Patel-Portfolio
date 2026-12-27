@@ -10,7 +10,7 @@ Editorial portfolio for Priyanshu Patel (Business Analyst → Product & AI), bui
 - **Page transitions**: project cards morph into their case pages with the View Transitions API (`lib/view-transition.ts`); browsers without it navigate normally.
 - **Motion intro**: blocks assemble before the name rises — once per visit, skippable, never with reduced motion.
 - **Custom cursor + sound**: a cursor that reacts to links, buttons and the 3D scenes (fine pointers only), and optional soft UI sounds, off by default.
-- **Try-it project demos** (`components/site/demos`): Memory Router context optimiser (runs the real sandbox adapter client-side), LifePilot approval loop with spend-cap and guardrail simulation, and a RideCompare slab-pricing fare engine.
+- **Try-it project demos** (`components/site/demos`): LifePilot approval loop with spend-cap and guardrail simulation, and a RideCompare slab-pricing fare engine.
 - **Dark contact sculpture**: the same engine in an obsidian theme.
 - **Projects**: three featured case panels (CSS 3D tilt), plus an expandable index of all eight projects with a cursor-following preview, and a full case page per project at `/projects/[slug]`.
 - **Ask the portfolio**: a rule-based assistant that answers only from portfolio content and cites its source. No LLM calls.
@@ -29,7 +29,6 @@ npm run dev
 
 - `/` — main portfolio
 - `/projects/[slug]` — memory-router, lifepilot, ridecompare, ai-lifeadmin-os, lecrec, ai-agent-os, ai-hedge-fund, crm-workflow-automation
-- `/projects/memory-router/playground` — sandboxed Memory Router demo (`/api/memory-router`)
 - `/retro` — Win95-style portfolio
 - `/api/github` — public repo stats (optional `GITHUB_TOKEN`)
 

@@ -34,7 +34,6 @@ export function CommandPalette({ onClose, onAsk }: { onClose: () => void; onAsk:
       { id: "email", group: "Links", label: "Email Priyanshu", hint: profile.email, run: () => go(`mailto:${profile.email}`) },
       { id: "linkedin", group: "Links", label: "LinkedIn", run: () => go(profile.linkedin, true) },
       { id: "github", group: "Links", label: "GitHub", run: () => go(profile.github, true) },
-      { id: "playground", group: "Links", label: "Memory Router playground", run: () => go("/projects/memory-router/playground") },
       { id: "retro", group: "Easter egg", label: "Enter retro mode (Win95)", run: () => go("/retro") },
     ],
     [router, onAsk],

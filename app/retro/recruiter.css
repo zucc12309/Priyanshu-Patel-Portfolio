@@ -1,0 +1,229 @@
+.desk-recruiter {
+  display: grid;
+  height: 100dvh;
+  place-items: center;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  padding: 3vh 4%;
+  background: #222038 url("/retro/bengaluru.webp") center/cover;
+  color: #251d39;
+  font: 16px/1.48 var(--font-geist-sans), Arial, sans-serif;
+  color-scheme: light;
+}
+.brief-window {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px,100%);
+  height: min(100%,1060px);
+  border: 1px solid #150f23;
+  padding: 3px;
+  background: #d1cbe3;
+  box-shadow: inset 1px 1px white, inset -1px -1px #60607e, 7px 8px #1c173a99;
+}
+.brief-toolbar, .brief-bottom, .brief-toolbar button,
+.brief-heading, .brief-heading a, .brief-heading span,
+.brief-contact, .brief-contact > *, .brief-paper h2, .brief-work a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brief-club {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #703510;
+  background: #ffe7c4;
+  padding: 10px;
+  font-size: 14px;
+}
+.brief-club strong { display: block; font-size: 16px; }
+.brief-club:hover strong { text-decoration: underline; }
+.brief-club svg { flex: none; }
+.brief-work > div { display: flex; }
+.brief-work a:first-child { flex: 1; }
+.brief-work a + a { padding-inline: 10px; }
+.brief-toolbar, .brief-bottom {
+  padding: 6px 8px 6px 12px;
+  background: linear-gradient(100deg,#312179,#7148bf);
+  color: white;
+  font: 22px/1 var(--font-vt);
+}
+.brief-toolbar span { margin-right: auto; }
+.brief-toolbar button {
+  justify-content: center;
+  background: #e2d9f5;
+  color: #141428;
+  min-width: 32px;
+  height: 32px;
+  box-shadow: inset 1px 1px white, inset -2px -2px #72668b;
+  font-size: 18px;
+}
+.brief-toolbar button:last-child { padding: 0 10px; }
+.brief-toolbar button:hover { background: white; }
+.brief-bottom {
+  background: #d1cbe3;
+  color: #31254e;
+  font-size: 17px;
+  justify-content: space-between;
+}
+.brief-page {
+  flex: 1;
+  overflow: auto;
+  background: #716b83;
+  padding: 18px;
+  scrollbar-color: #9786ba #423955;
+  scrollbar-width: thin;
+}
+.brief-paper {
+  max-width: 1000px;
+  min-height: 100%;
+  background: #fffdf5;
+  margin: auto;
+  box-shadow: 4px 5px #332e44;
+  padding: 30px 4%;
+}
+.brief-heading { gap: 20px; }
+.brief-heading img { width: 88px; }
+.brief-heading h1 {
+  font: 24px/1.4 var(--font-pixel);
+  color: #2e2353;
+}
+.brief-heading p {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 2px 0;
+}
+.brief-heading span, .brief-contact, .brief-job time, .brief-tools {
+  font: 13px/1.5 var(--mono), monospace;
+}
+.brief-heading a {
+  margin-left: auto;
+  font: 21px var(--font-vt);
+  color: white;
+  padding: 9px 16px;
+  background: #513499;
+  box-shadow: 3px 3px #251a3d;
+}
+.brief-heading a:hover { background: #7243c1; }
+.brief-contact {
+  margin-top: 18px;
+  padding: 12px 0;
+  border-top: 1px solid #d4cfdb;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+}
+.brief-contact span {
+  margin-left: auto;
+  color: #834112;
+  font-weight: bold;
+}
+.brief-contact a:hover { text-decoration: underline; }
+.brief-impact {
+  padding: 14px 0;
+  background: #eae6fc;
+  border-block: 2px solid #35234c;
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+}
+.brief-impact div {
+  text-align: center;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  font-size: 13px;
+  padding: 0 6px;
+}
+.brief-impact div + div { border-left: 1px solid #bfb7d5; }
+.brief-impact dd { font-weight: 750; font-size: 23px; color: #482883; }
+.brief-columns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 5%;
+}
+.brief-paper h2 {
+  color: #4b308d;
+  font: 26px/1 var(--font-vt);
+  margin: 24px 0 10px;
+  border-bottom: 1px dashed #938aa7;
+  padding-bottom: 6px;
+}
+.brief-paper h2 svg { width: 19px; }
+.brief-job + .brief-job { margin-top: 17px; }
+.brief-job h3 { font-size: 17px; font-weight: 720; }
+.brief-job div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 14px;
+  color: #584378;
+  margin-bottom: 6px;
+}
+.brief-paper ul { list-style: square; padding-left: 19px; }
+.brief-paper li + li { margin-top: 5px; }
+.brief-paper li::marker { color: #8454b8; }
+.brief-tools {
+  color: #584378;
+  margin-top: 8px;
+}
+.brief-work a {
+  font-size: 15px;
+  gap: 12px;
+  padding: 7px 4px;
+  border-bottom: 1px solid #ddd6e0;
+}
+.brief-work a strong { display: block; font-size: 16px; }
+.brief-work svg { color: #59339b; flex-shrink: 0; }
+.brief-work svg:last-child { margin-left: auto; }
+.brief-work a:hover { background: #eee6ff; }
+@media screen and (max-width: 900px) {
+  .desk-recruiter { padding: 10px; }
+  .brief-heading h1 { font-size: 20px; }
+  .brief-heading img { width: 64px; }
+  .brief-contact span { margin: 0; }
+}
+@media screen and (max-width: 740px) {
+  .brief-heading { flex-wrap: wrap; gap: 10px; }
+  .brief-heading a { margin: 0; }
+  .brief-heading img { display: none; }
+  .brief-heading h1 { font-size: 16px; }
+  .brief-heading p { font-size: 16px; }
+  .brief-columns { grid-template-columns: 1fr; gap: 0; }
+  .brief-impact { grid-template-columns: repeat(2,1fr); gap: 8px 0; }
+  .brief-impact div:first-child { grid-column: 1/-1; }
+  .brief-impact div:nth-child(even) { border: none; }
+  .brief-impact dd { font-size: 20px; }
+  .brief-page { padding: 5px; }
+  .brief-paper { padding: 20px 14px; }
+  .brief-contact { font-size: 12px; overflow-wrap: anywhere; }
+  .brief-toolbar { gap: 4px; font-size: 18px; padding-left: 6px; }
+  .brief-toolbar button:last-child { font-size: 0; gap: 0; }
+  .brief-toolbar > svg { display: none; }
+}
+@media print {
+  .desk-recruiter { min-height: 100vh; }
+  body:has(.desk-recruiter), body:has(.desk-recruiter) .min-h-screen { background: white; }
+  .desk-recruiter, .brief-window, .brief-page, .brief-paper {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: white;
+    font-size: 10pt;
+  }
+  .brief-toolbar, .brief-bottom, .brief-heading a { display: none; }
+  .brief-heading img { width: 64px; }
+  .brief-paper h2 { margin-top: 14px; font-size: 18pt; }
+  .brief-contact { gap: 12px; }
+  .brief-contact, .brief-job time, .brief-tools { font-size: 8pt; }
+  .brief-impact { padding: 8px 0; }
+  .brief-impact dd { font-size: 15pt; }
+  .brief-work a { padding: 4px 0; font-size: 9pt; }
+  .brief-work a + a { display: none; }
+  .brief-club { margin-top: 12px; padding: 4px; font-size: 9pt; }
+}

@@ -1,3 +1,4 @@
+import {featuredSlugs} from "@/lib/showcase";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
@@ -5,9 +6,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Github, Lock, Play } from "lucide-react";
 import { ProjectVisual } from "@/components/site/project-visual";
+import { SwiggyBuildersMember } from "@/components/swiggy-builders";
 import { RevealObserver } from "@/components/site/reveal-observer";
 import { TransitionLink } from "@/components/site/transition-link";
-import { MemoryRouterDemo } from "@/components/site/demos/memory-router-demo";
 import { RideCompareDemo } from "@/components/site/demos/ridecompare-demo";
 import { LifePilotDemo } from "@/components/site/demos/lifepilot-demo";
 import { CrmWorkflow } from "@/components/site/demos/crm-workflow";
@@ -33,10 +34,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const demoCopy: Record<NonNullable<Project["demo"]>, { title: string; intro: string }> = {
-  "memory-router": {
-    title: "Follow a prompt through the router",
-    intro: "Pick a sample prompt and run it through retrieval, memory selection, context assembly and routing. Each stage shows what Memory Router decided and why.",
-  },
   ridecompare: {
     title: "Rank rides by what matters to you",
     intro: "Move the priority between price and waiting time and watch the ranking change. The phone screen is the real app; the ranking uses sample fares.",
@@ -56,8 +53,9 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   if (!project) notFound();
 
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(index + 1) % projects.length];
+  const collection=featuredSlugs.includes(slug)?featuredSlugs.map(id=>getProject(id)!):projects;
+  const index = collection.findIndex((p) => p.slug === project.slug);
+  const next = collection[(index + 1) % collection.length];
   const gallery = (project.screens ?? []).filter((s) => s.kind === "phone").slice(3);
   // Number sections in order, skipping ones a project doesn't have.
   let count = 4;
@@ -71,7 +69,7 @@ export default async function ProjectPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="review-case min-h-screen">
       <header className="fixed inset-x-0 top-0 z-50 bg-paper/85 pt-[var(--safe-top)] backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <TransitionLink href="/#projects" className="flex items-center gap-2 text-[14px]">
@@ -86,17 +84,18 @@ export default async function ProjectPage({ params }: Props) {
       <main className="mx-auto max-w-[1440px] px-5 pb-24 pt-28 sm:px-8 md:pt-36 lg:px-12">
         {/* Title */}
         <p className="label fade-up text-mute">
-          Project {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} · {project.type} · {project.status}
+          Project {String(index + 1).padStart(2, "0")} / {String(collection.length).padStart(2, "0")} · {project.type} · {project.status}
         </p>
         <h1 className="fade-up mt-4 font-serif text-[clamp(52px,9vw,136px)] leading-[0.9] tracking-[-0.035em]" style={{ animationDelay: "60ms", viewTransitionName: "vt-title" }}>
-          {project.title}
+          {slug === "ridecompare" ? "What did the ride actually cost?" : project.title}
           {project.subtitle ? <span className="block text-[0.3em] italic leading-tight text-mute">{project.subtitle}</span> : null}
         </h1>
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <p className="fade-up text-xl leading-relaxed lg:col-span-7" style={{ animationDelay: "120ms" }}>
-            {project.tagline}
+            {slug === "ridecompare" ? "I built RideCompare to compare a fare estimate with what a rider actually paid. Logging the final fare adds a step, but it gives me a way to check whether the estimate was useful." : project.tagline}
           </p>
           <div className="fade-up flex flex-wrap content-start gap-3 lg:col-span-5 lg:justify-end" style={{ animationDelay: "160ms" }}>
+            {slug === "ai-lifeadmin-os" && <SwiggyBuildersMember />}
             {project.demo ? (
               <a href="#demo" className="btn btn-ink">
                 <Play className="size-4" aria-hidden /> {project.demo === "crm-workflow" ? "See the workflow" : "Try the demo"}
@@ -188,7 +187,6 @@ export default async function ProjectPage({ params }: Props) {
               <p className="mt-3 text-[16px] leading-7 text-ink-2">{demoCopy[project.demo].intro}</p>
             </div>
             <div className="mt-8">
-              {project.demo === "memory-router" ? <MemoryRouterDemo /> : null}
               {project.demo === "ridecompare" ? <RideCompareDemo /> : null}
               {project.demo === "lifepilot" ? <LifePilotDemo /> : null}
               {project.demo === "crm-workflow" ? <CrmWorkflow /> : null}

@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+.review-case {background:#101011;color:#faf5ec;--signal:#ffb17e;--line:#ffffff30;--ink:#faf5ec;--paper:#101011}
+.review-case .text-ink-2,.review-case .text-mute{color:#bab7b4}
+.review-case .bg-paper-2,.review-case li.bg-paper{background:#232324}
+.review-case .btn-ghost{border-color:#ffffff50;color:#faf5ec}
+.review-case .text-signal{color:#ffb17e}
+.review-case .btn-ink:hover{color:white}
+.review-case header {background:#101011f5;border-bottom:1px solid #ffffff30}
+.review-case h1 {font-family:var(--font-geist-sans),sans-serif;font-weight:600;letter-spacing:0;line-height:1.02;overflow-wrap:anywhere}
+.review-case .btn-ink {background:#ffb17e;color:#101011}
+.review-case figure>.bg-paper-2 {background:#243fe5;padding-bottom:24px}
+.review-case figure img {border-radius:12px}
+
 /* ==========================================================================
    Editorial system — paper, ink, one signal colour.
    ========================================================================== */
@@ -192,7 +204,7 @@ html.no-js [data-reveal] {
 }
 
 /* ==========================================================================
-   Legacy classes used by the playground and project simulators
+   Legacy classes used by the project simulators
    ========================================================================== */
 
 .retro-panel {
@@ -259,3 +271,19 @@ html.no-js [data-reveal] {
     transform: translateY(40px);
   }
 }
+.studio{display:flex;align-items:center;justify-content:center;gap:4%;padding:5%;overflow:hidden;background:linear-gradient(130deg,#d4d9e5,#fafaff 50%,#9faaca)}
+.studio.crm-workflow-automation{background:linear-gradient(140deg,#ffc18d,#ff694d 62%,#902c34)}
+.studio.ridecompare{background:linear-gradient(135deg,#e8fd9e,#c2e23a 60%,#829d21)}
+.studio button{position:relative;transition:transform .4s;cursor:zoom-in;box-shadow:0 26px 40px #14131d55}
+.studio button svg{position:absolute;bottom:12px;right:12px;background:white;padding:6px;width:32px;height:32px;border-radius:50%}
+.studio .handset{width:26%;max-width:310px;border:5px solid #191919;border-radius:14% / 7%;overflow:hidden;outline:2px solid #747474}
+.studio .handset img{border-radius:0}
+.studio .handset:first-child:not(:only-child){transform:rotate(-6deg) translateY(6%)}
+.studio .handset:nth-child(3){transform:rotate(6deg) translateY(6%)}
+.studio .monitor{width:95%;border:7px solid #242326;border-radius:16px;background:#191919}
+.studio button:hover,.studio button:focus-visible{transform:translateY(-6px) scale(1.03)!important}
+.studio-dialog{background:#101010;margin:auto;overflow:auto;max-width:96vw;max-height:94svh}
+.studio-dialog::backdrop{background:#090910dc}
+.studio-dialog img{max-height:92svh;width:auto;max-width:none}
+.studio-dialog button{position:fixed;top:12px;right:12px;background:white;color:black;padding:10px;border-radius:50%;z-index:2}
+@media(max-width:760px){.studio{overflow-x:auto;justify-content:flex-start;gap:22px;padding:28px 6%;scroll-snap-type:x mandatory}.studio .handset{flex:0 0 70%;margin:auto;scroll-snap-align:center;transform:none!important}.studio .monitor{width:100%;border-width:3px}.studio-dialog img{max-width:unset}}

@@ -29,7 +29,7 @@ export type Project = {
   /** Honest note about what the screenshots show. */
   screenNote?: string;
   /** Which sandbox demo the case study embeds. */
-  demo?: "memory-router" | "ridecompare" | "lifepilot" | "crm-workflow";
+  demo?: "ridecompare" | "lifepilot" | "crm-workflow";
   features: string[];
   stack: string[];
   architecture: string[];
@@ -84,7 +84,6 @@ export const projects: Project[] = [
     architecture: ["CLI + MCP Server", "Classifier", "Context Builder", "Memory Palace + FTS5", "Vector Store", "Router + Providers", "Security + Health"],
     flows: ["Capture memory", "Score relevance", "Assemble context", "Route provider", "Stream answer", "Record outcome"],
     repo: "https://github.com/zucc12309/memory-router",
-    live: { label: "Try playground", href: "/projects/memory-router/playground" },
     caseStudy: "/case-studies/memory-router.html",
     challenges: [
       "Balancing retrieval relevance, privacy, and provider latency",
@@ -96,11 +95,10 @@ export const projects: Project[] = [
       "Local-first infrastructure changes the trust story of personal AI tools",
       "Routing is a product surface, not just an optimisation technique",
     ],
-    roadmap: ["Richer evaluation loops", "More MCP clients", "Visual memory inspection", "Sandboxed public demos"],
+    roadmap: ["Richer evaluation loops", "More MCP clients", "Visual memory inspection"],
     accent: "cyan",
-    demo: "memory-router",
-    screenNote: "Memory Router is a CLI and MCP server. The screenshot shows the sandboxed playground I built for this site.",
-    screens: [{ src: "/projects/memory-router.png", alt: "Memory Router sandbox playground with mode selector and prompt", caption: "Sandbox playground — mode selector, prompt and generated build-context command", kind: "desktop", width: 1600, height: 900 }],
+    screenNote: "I used the CLI to retrieve three RideCompare pricing rules and inspect the context before calling a model.",
+    screens: [{ src: "/retro/builds/memory-router.webp", alt: "Memory Router CLI retrieving three sample RideCompare pricing rules", caption: "Context summary in the CLI", kind: "desktop", width: 1966, height: 1050 }],
   },
   {
     slug: "ridecompare",
@@ -155,7 +153,9 @@ export const projects: Project[] = [
     accent: "mint",
     demo: "ridecompare",
     screens: [
-      { src: "/projects/ridecompare/phoneframe-3.png", alt: "RideCompare compare-fares screen listing Uber, Ola and Rapido with fares and ETAs", caption: "Compare fares — cheapest and fastest flagged", kind: "phone", width: 550, height: 1014 },
+      { src: "/projects/ridecompare/compare-v5-cab.png", alt: "RideCompare cab comparison from the mobile build", caption: "Compare cab options", kind: "phone", width: 506, height: 1100 },
+      { src: "/projects/ridecompare/fare-report-entry.png", alt: "Fare reporting screen in RideCompare", caption: "Record the fare", kind: "phone", width: 506, height: 1100 },
+      { src: "/projects/ridecompare/history-rides.png", alt: "Recorded rides in the mobile build", caption: "Review past rides", kind: "phone", width: 506, height: 1100 },
       { src: "/projects/ridecompare/phoneframe-4.png", alt: "Log your booking sheet comparing shown fare with actual fare", caption: "Log the booking — shown vs actually paid", kind: "phone", width: 550, height: 1014 },
       { src: "/projects/ridecompare/phoneframe-6.png", alt: "Accuracy screen with per-platform estimate accuracy", caption: "Accuracy — how close estimates were, per platform", kind: "phone", width: 550, height: 1014 },
       { src: "/projects/ridecompare/phoneframe-5.png", alt: "Ride history screen", caption: "Ride history", kind: "phone", width: 550, height: 1014 },
@@ -264,7 +264,7 @@ export const projects: Project[] = [
     roadmap: ["Credential hardening", "More CRM export templates", "SLA monitoring"],
     accent: "amber",
     demo: "crm-workflow",
-    screens: [{ src: "/projects/crm-n8n-workflow.png", alt: "n8n workflow: Gmail trigger, preprocessing, error check, formatting, AI briefing and success or error email", caption: "The n8n workflow — 10 nodes, success and error branches", kind: "desktop", width: 1600, height: 900 }],
+    screens: [{ src: "/projects/crm-editor.png", alt: "n8n workflow: Gmail trigger, preprocessing, error check, formatting, AI briefing and success or error email", caption: "My n8n workflow in an isolated editor. Credentials and settings are removed, so the editor flags unconfigured nodes.", kind: "desktop", width: 1500, height: 720 }],
   },
   {
     slug: "ai-lifeadmin-os",
@@ -315,7 +315,7 @@ export const projects: Project[] = [
     ],
     roadmap: ["Bank and wallet integrations", "Family workspace", "Public V1 on Railway (Mumbai)"],
     accent: "blue",
-    screens: [{ src: "/projects/lifeadmin-os.png", alt: "LifeAdmin AI onboarding screens on two iPhones", caption: "Onboarding — the Flutter iOS app", kind: "desktop", width: 1600, height: 900 }],
+    screens: [{ src: "/projects/lifeadmin-os-screen.png", alt: "LifeAdmin mobile onboarding", caption: "Flutter onboarding screen", kind: "phone", width: 390, height: 844 }],
   },
   {
     slug: "lecrec",

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { RouteTransitions } from "@/components/site/route-transitions";
+import { profile } from "@/lib/data";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -15,17 +16,17 @@ export const metadata: Metadata = {
     template: "%s | Priyanshu Patel",
   },
   description:
-    "Business Analyst at Digit Life Insurance supporting a ₹1,500+ Cr premium portfolio — and an AI product builder: Memory Router, LifePilot, RideCompare and more.",
+    `${profile.title} at ${profile.company}. I work on Group Life products supporting a ₹1,500+ Cr premium portfolio and build AI tools and consumer apps.`,
   openGraph: {
     title: "Priyanshu Patel — Business Analyst & AI Product Builder",
-    description: "Business Analyst at Digit Life Insurance. Builds AI products: Memory Router, LifePilot, RideCompare. Tech Titan Award recipient.",
+    description: `${profile.title} at ${profile.company}. AI product builder and Tech Titan Award recipient.`,
     type: "website",
     images: ["/projects/memory-router.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Priyanshu Patel — Business Analyst & AI Product Builder",
-    description: "Business Analyst at Digit Life Insurance. Builds AI products.",
+    description: `${profile.title} at ${profile.company}. AI product builder.`,
     images: ["/projects/memory-router.png"],
   },
 };

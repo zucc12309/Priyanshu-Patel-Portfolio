@@ -13,7 +13,7 @@ const config: Config = {
         mute: "#6A665E",
         signal: "#FF4D12",
         obsidian: "#0E0E0D",
-        // Legacy tokens (playground, project simulators)
+        // Legacy tokens (project simulators)
         bg: "#0B0F14",
         surface: "#151A21",
         "retro-green": "#8BE78B",
