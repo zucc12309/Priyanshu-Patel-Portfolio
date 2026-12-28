@@ -18,6 +18,7 @@ import {
   FileSpreadsheet,
   MessageSquare,
   Workflow,
+  Asterisk,
   Terminal,
   SquareTerminal,
   House,
@@ -345,6 +346,8 @@ const tools = [
   { name: "Power BI", icon: BarChart3, color: "#F5B14C" },
   { name: "Python", icon: Terminal, color: "#83d9ff" },
   { name: "Figma", icon: Figma, color: "#bd9cff" },
+  { name: "Claude Code", icon: Asterisk, color: "#ff9978" },
+  { name: "Codex", icon: SquareTerminal, color: "#83d9ff" },
   { name: "n8n", icon: Workflow, color: "#ff79ab" },
   { name: "Git", icon: GitBranch, color: "#8BE78B" },
   { name: "VS Code", icon: Code2, color: "#83d9ff" },
@@ -1469,12 +1472,12 @@ function SkillsScreen() {
       <div className="mt-4">
         <div className="p-3 sm:p-4" style={{ border: `1px solid ${C.border}`, background: C.bg }}>
           <p className="mb-3 font-[family-name:var(--font-pixel)] text-[10px] uppercase tracking-widest sm:text-xs" style={{ color: C.pink }}>Technical Toolbox</p>
-          <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6 sm:gap-2">
+          <div className="skills-toolbox grid grid-cols-2 gap-1.5 sm:gap-2">
             {tools.map((tool, i) => (
               <motion.div key={tool.name} initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.03 }}
-                className="flex flex-col items-center gap-1 p-2 transition hover:opacity-80 sm:gap-1.5 sm:p-2.5" style={{ border: `1px solid ${C.borderLight}`, background: C.surfaceAlt }}>
+                className="flex flex-col items-center gap-1 px-1 py-2 transition hover:opacity-80 sm:gap-1.5 sm:py-2.5" style={{ border: `1px solid ${C.borderLight}`, background: C.surfaceAlt }}>
                 <tool.icon size={20} style={{ color: tool.color }} />
-                <span className="text-center text-[10px] sm:text-xs" style={{ color: C.textDim }}>{tool.name}</span>
+                <span className="text-center text-xs" style={{ color: C.textMuted }}>{tool.name}</span>
               </motion.div>
             ))}
           </div>
@@ -1518,6 +1521,13 @@ const assistantKB: { match: RegExp; answer: string[] }[] = [
     ],
   })),
   {
+    match: /claude\s*code|\bcodex\b|ai (?:coding )?tools/i,
+    answer: [
+      "I use Claude Code and Codex for AI-assisted development on my own projects.",
+      "[source: skills.exe]",
+    ],
+  },
+  {
     match: /who|about|tell me|introduce|priyanshu|summary/i,
     answer: [
       `I’m an ${digit.role} at ${digit.co} in ${digit.loc} (${digit.period}).`,
@@ -1546,7 +1556,7 @@ const assistantKB: { match: RegExp; answer: string[] }[] = [
       "  ▸ Business Analysis: Requirements & BRD/SRS, GAP Analysis, User Stories, UAT",
       "  ▸ Product & Delivery: Agile/Scrum, Stakeholder Management, Cross-functional Execution",
       "  ▸ Data & Technical: SQL, API Integration & Contracts, Python, Workflow Automation",
-      "  ▸ Tools: Jira, Dynatrace, Bitbucket, Confluence, Postman, SQL Server, Power BI, DBeaver, Camunda, n8n",
+      "  ▸ Tools: " + tools.map(tool => tool.name).join(", ") + ", Camunda",
       "[source: skills.exe]",
     ],
   },

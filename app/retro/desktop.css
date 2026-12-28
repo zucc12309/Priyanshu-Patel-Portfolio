@@ -1224,10 +1224,13 @@
     grid-template-columns: 1fr;
   }
 }
+@container (min-width:510px) {
+  .skills-toolbox { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width:970px) {
+  .skills-toolbox { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
 @container (max-width:430px) {
-  .desk-screen:not(.desk-home) .grid-cols-4 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .file-name {
     font-size: 10px;
   }
