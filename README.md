@@ -1,37 +1,20 @@
-# Priyanshu Patel — Portfolio
+# Priyanshu Patel | Retro desktop portfolio
 
-Editorial portfolio for Priyanshu Patel (Business Analyst → Product & AI), built with Next.js 15, TypeScript, Tailwind CSS and three.js.
-
-## What's here
-
-- **3D hero → impact stage** (`components/three/block-field.ts`): a single instanced-mesh "architectural model" rendered with raw three.js. It rises into a *PP* monogram, ripples under the cursor, and rebuilds into four bars — one per impact metric — as you scroll. HTML labels are pinned to the projected bar tops each frame.
-- **Playable hero**: type a word (or pick a preset) and the blocks rebuild it in a 5×7 pixel font; click to send a shockwave; drag sideways to rotate the model (vertical swipes still scroll on touch).
-- **3D project scenes** (`components/three/project-scenes.ts`): one small scene per featured project — Memory Router (memories stream into a router and out to a provider), LifePilot (an order loops the decision track and waits at the approval gate) and RideCompare (four fare columns compete for each trip). Click to interact.
-- **Page transitions**: project cards morph into their case pages with the View Transitions API (`lib/view-transition.ts`); browsers without it navigate normally.
-- **Motion intro**: blocks assemble before the name rises — once per visit, skippable, never with reduced motion.
-- **Custom cursor + sound**: a cursor that reacts to links, buttons and the 3D scenes (fine pointers only), and optional soft UI sounds, off by default.
-- **Try-it project demos** (`components/site/demos`): LifePilot approval loop with spend-cap and guardrail simulation, and a RideCompare slab-pricing fare engine.
-- **Dark contact sculpture**: the same engine in an obsidian theme.
-- **Projects**: three featured case panels (CSS 3D tilt), plus an expandable index of all eight projects with a cursor-following preview, and a full case page per project at `/projects/[slug]`.
-- **Ask the portfolio**: a rule-based assistant that answers only from portfolio content and cites its source. No LLM calls.
-- **⌘K / Ctrl+K** command menu, a full-screen mobile menu, and the original Win95 portfolio at `/retro`.
-
-Performance: three.js loads lazily after first paint, renders only while on screen and when the tab is visible, and caps pixel ratio. `prefers-reduced-motion` freezes the scene and disables the transitions.
+The [portfolio](https://priyanshu-patel-portfolio.vercel.app/) runs at `/`. The desktop, recruiter summary and four project case studies share one Next.js page. Older URLs, including `/retro`, redirect to this page.
 
 ## Develop
 
-```bash
-npm install
-npm run dev
-```
+Run `npm ci` and `npm run dev`. For a production check, run `npm run build` followed by `npm start`.
 
-## Routes
+## Desktop links
 
-- `/` — main portfolio
-- `/projects/[slug]` — memory-router, lifepilot, ridecompare, ai-lifeadmin-os, lecrec, ai-agent-os, ai-hedge-fund, crm-workflow-automation
-- `/retro` — Win95-style portfolio
-- `/api/github` — public repo stats (optional `GITHUB_TOKEN`)
+- `/#recruiter` opens the printable recruiter summary.
+- `/#digit` opens experience and education.
+- `/#builder` lists projects. For example, `/#builder/lifeadmin-os` opens the LifeAdmin case study.
+- `/#contact` opens contact details.
 
-## Content
+Edit the introduction in `public/README.txt`, role history in `lib/data.ts` and project content in `components/win95-portfolio.tsx`. Screenshots live in `public/retro/builds`.
 
-Edit `lib/data.ts` (profile, impact, work, skills, assistant knowledge base) and `lib/projects.ts` (projects).
+## Deploy
+
+The connected Vercel project uses the Next.js build preset. Branch pushes create previews and `main` deploys to production. The public GitHub stats endpoint at `/api/github` accepts an optional server-side `GITHUB_TOKEN`.

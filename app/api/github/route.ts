@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 const repos = [
   "https://github.com/zucc12309/memory-router",
-  "https://github.com/zucc12309/CRM-workflow-automation",
+  "https://github.com/zucc12309/monitoros",
 ];
 
 function parseRepo(url: string) {

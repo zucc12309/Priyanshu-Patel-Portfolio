@@ -558,7 +558,11 @@ export function Win95Portfolio({ readme }: { readme: string }) {
   }, []);
   useEffect(() => {
     const sync = () => {
-      const [page, slug, section] = location.hash.slice(1).split("/");
+      const [hash, slug, section] = location.hash.slice(1).split("/");
+      // Bookmarks from the previous single-page portfolio use section names.
+      const page = hash === "projects" ? "builder"
+        : hash === "work" || hash === "experience" ? "digit"
+        : hash === "top" ? "desktop" : hash;
       setRecruiter(page === "recruiter");
       setMenu(false);
       if (page === "recruiter") return;
