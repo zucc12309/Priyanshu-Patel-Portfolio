@@ -98,14 +98,14 @@ const C = {
 const digit = {
   role: work.title, co: work.company, period: work.period, loc: work.location,
   award: "Tech Titan Award",
-  scope: "On the Group Life team, I work with product, operations and engineering to define requirements, test changes and support releases. Our products support a ₹1,500+ crore premium portfolio and process over 2 lakh transactions a month.",
-  triage: "I built an AI agent to investigate production issues. It uses Jira tickets and code from Bitbucket to check expected behaviour, then compares that with SQL query results, API logs and Dynatrace traces to help me isolate the failure.",
-  investigation: "Alongside new feature work, I trace failed transactions through Dynatrace and API logs. I compare database records and code logic with the business rules to find the root cause.",
-  automation: "I helped automate policy issuance by implementing 10+ business rules. Our team improved accuracy by 18% and cut manual effort by 30%.",
-  testing: "I worked with the team on user acceptance testing (UAT) across 80+ test cases covering workflows and integrations. We reduced post-release defects by 40%.",
-  planning: "I work with 10–12 stakeholders to clarify requirements and agree on which changes to prioritise for each sprint and release.",
-  requirements: "I translate business needs into business requirements documents (BRDs), software requirements specifications (SRS) and user stories. I define API contracts, database schemas and UI workflows for engineering teams.",
-  analysis: "I use SQL to find patterns in high-volume transaction data. I show product and operations teams where transactions stall or fail so they can prioritise fixes.",
+  scope: "I work on Group Life products supporting ₹1,500+ crore in premiums and over 2 lakh transactions a month.",
+  triage: "I built an agent that compares Jira requirements and Bitbucket code with SQL records, API logs and Dynatrace traces.",
+  investigation: "I check where the transaction first departs from the business rule before discussing a fix with engineering.",
+  automation: "I automated 10+ policy issuance rules. Our team reported 18% higher accuracy and 30% less manual effort compared with the earlier workflow.",
+  testing: "I worked with the team on 80+ user acceptance tests for workflows and integrations. We reported 40% fewer post-release defects.",
+  planning: "I work with 10–12 stakeholders on sprint priorities and release scope.",
+  requirements: "I turn business rules into BRDs, SRS documents, user stories, API contracts, database schemas and UI flows.",
+  analysis: "I use SQL to identify where transactions stall and help operations prioritise fixes.",
 };
 
 const internships = [
@@ -134,15 +134,105 @@ const certs = [
   "Business Analysis Foundations: Business Process Modelling",
 ];
 
+const target = "Business Analyst moving into Product";
 const education = [
-  { deg: "MBA/PGDM — Finance", school: "MPSTME, Mumbai", gpa: "3.56/4.00", year: "2025" },
-  { deg: "B.Tech — CSE", school: "MPSTME, Mumbai", gpa: "3.56/4.00", year: "2025" },
-  { deg: "12th CBSE — PCM", school: "", gpa: "85.4%", year: "2020" },
+  "MBA in Finance and Business Analytics",
+  "B.Tech in Computer Science and Engineering",
+];
+
+const triageResult = "I can now check the rule, the code path and the recorded outcome in one investigation. I still verify the cause before proposing a fix.";
+const triageStudy = [
+  ["Problem", "A failed policy transaction tells me what stopped, but not whether the system followed the right rule."],
+  ["Users", "I built this for my own investigations and the handoff to engineers on the Group Life team."],
+  ["Options", "I could keep a manual checklist, start with a log summary, or compare the expected behaviour with the transaction itself. A log alone can’t tell me what the policy should allow."],
+  ["My decision", "I start with the requirement in Jira and the implementation in Bitbucket. The agent compares both with SQL records, API logs and the Dynatrace trace. I review the discrepancy."],
+  ["Result", triageResult],
+  ["Lesson", "A useful triage tool shows me where the evidence disagrees. I need that more than a confident guess about the cause."],
+];
+
+const rideResult = "Only 6 of 29 reports met the app’s match rule: within ₹5 or 5% of the estimate. The median absolute error was ₹17 and the mean was ₹37.34. These are historical comparisons, not a test of the revised formula.";
+const rideStudy = [
+  ["Problem", "Entering the same route four times still left me guessing which fare I could trust."],
+  ["Users", "I designed for commuters weighing time against cost. A bike might be fastest, but it isn’t an option when I’m carrying groceries."],
+  ["Options", "I could rank every ride by price, build a prediction model, or compare similar vehicles and let riders report the final price."],
+  ["My decision", "I grouped rides by vehicle, labelled prices as estimates and kept the original quote when a rider reported a fare. For metered autos, I switched from peak surge to a charge for time lost in traffic."],
+  ["Result", rideResult],
+  ["Lesson", "A small median error hid expensive misses. I now look at errors by vehicle type and would test the new rules on fresh rides before claiming an improvement."],
 ];
 
 const builderProjects = [
   {
-    id: "04", slug: "monitoros", title: "MonitorOS", color: C.purple,
+    slug: "ridecompare", title: "RideCompare", color: C.green,
+    icon: CarFront,
+    match: /ride\s*compare|fare|uber|\bola\b/i,
+    label: "I compared four ride apps on one route, then checked my estimates against 29 rider-reported fares.",
+    mobile: true,
+    summary: "I built RideCompare to compare Uber, Ola, Rapido and Namma Yatri on one route. Then I checked where my estimates were wrong.",
+    walkthrough: "How I compare a trip before and after booking",
+    steps: [
+      ["Use one route for every option", "I start with one pickup and destination. I use Google Maps for distance and travel time in traffic, then adjust the trip time by vehicle type. Keeping the same route makes the estimates easier to compare."],
+      ["Calculate a starting fare", "I apply each fare plan to the trip. I account for minimum charges, distance bands and time-of-day rules. For a metered auto, I count the delay in traffic separately so I don’t charge for every minute of the journey."],
+      ["Offer a choice, not just a winner", "I group autos, bikes and cabs separately. I can sort by price or trip time and see the difference from the cheapest option. Selecting a provider opens its app, where I check the current price before I book."],
+      ["Check what the ride actually cost", "After the trip I can record the provider and the fare I paid. I keep the original estimate beside it so I can distinguish a consistently low estimate from a single unusually expensive trip."],
+    ],
+    highlight: "11 of 16 auto estimates exceeded the reported fare",
+    evidence: "I traced a pricing issue to cab-style surge on metered autos. I changed the traffic and night rules. I also separated personal ride history from all-rider insights so riders can tell whose fares they’re seeing.",
+    edgeCase: "What if the prediction model makes fares worse?",
+    recovery: "I tested a correction model on the six most recent reports after training on 23. Its mean absolute error was ₹24.80, versus ₹23.83 for the rules alone. I kept the rules as the fallback.",
+    measure: "I’d measure how often the paid fare falls inside the displayed range, alongside the width of that range. I’d split misses by provider, vehicle type and time of day so a good overall average can’t hide an unreliable night fare.",
+    useCases: rideStudy,
+    images: [
+      { src: "ride-auto", alt: "Auto fare comparison on a sample route", width: 1206, height: 2622 },
+      { src: "ride-bike", alt: "Bike fares for the same trip", width: 1206, height: 2622 },
+    ],
+    stack: ["Flutter", "Dart", "Node.js", "Express", "PostgreSQL", "Google Maps", "FastAPI + CatBoost (optional)"],
+    decision: "Why I show a range instead of a guaranteed fare",
+    tradeoff: "I can calculate a starting price from distance, traffic and time of day, but the provider sets the final fare. I show a range and label it as an estimate. I kept the pricing rules usable on their own so the app can still compare rides when the optional prediction service is unavailable.",
+    validation: "I tested minimum fares, distance thresholds and the switch to night pricing. I also checked that the pricing engine rejects a model adjustment when it fails validation against the rule-based estimate.",
+    repo: undefined,
+  },
+  {
+    slug: "lifeadmin-os", title: "AI LifeAdmin OS", color: C.cyan,
+    icon: CalendarCheck,
+    match: /swiggy|builders? club|instamart|dineout|life\s*admin|lifepilot|daily brief/i,
+    label: "I connected a daily brief for bills and errands to Swiggy, so I can turn a grocery reminder into a cart I review.",
+    mobile: true,
+    summary: "A reminder to restock milk still left me with a second task: finding it and placing an order. I built AI LifeAdmin OS to bring bills, subscriptions and errands into a daily brief, with an assistant that can help me act on them.",
+    walkthrough: "How I get from a reminder to a reviewed order",
+    steps: [
+      ["Make the day’s priorities visible", "I pull due dates and amounts from connected Gmail messages and documents. I put uncertain details up for review. In the sample brief, I surface a late electricity bill before a grocery reminder that can wait."],
+      ["Match the action to the task", "I made “Mark paid” record that I settled a bill elsewhere. For groceries I can start a search instead. Neither seeing a reminder nor dismissing one gives the assistant permission to spend money."],
+      ["Narrow the options", "I joined Swiggy Builders Club and connected my LifePilot service to Swiggy through MCP. I use Instamart for groceries, Food for restaurant orders and Dineout for reservations. A table request needs a venue, party size and time rather than a product cart."],
+      ["Leave the final call with me", "I review the contents of my cart and the available payment options before I place an order. When in-app payment isn’t available for a restaurant, I can open the restaurant in Swiggy instead of starting the search again."],
+    ],
+    highlight: "Two matches, one ₹200 budget",
+    evidence: "I asked for high-protein vegetarian snacks under ₹200. The sample results include paneer at ₹160 and a protein bar at ₹80. Both items qualify individually, but together they cost ₹240 before fees. That’s why I treat the search as a shortlist and keep cart review separate.",
+    edgeCase: "What if Swiggy needs me to sign in again?",
+    recovery: "I keep the shopping session separate from the rest of LifeAdmin. A rejected request to LifePilot shouldn’t lock me out of my bills and documents. If the main LifeAdmin session expires, I do need to sign in again.",
+    measure: "I’d follow each reminder through to a confirmed action, separating deliberate dismissals from failed checkouts. I’d also track corrected due dates, duplicate orders and abandoned carts so a higher completion rate doesn’t hide expensive mistakes.",
+    useCases: [
+      [
+        "Catch a missed payment",
+        "In the sample brief, a ₹1,200 electricity bill is two days overdue. I see it ahead of upcoming tasks and can mark it paid. When the assistant is unsure about a date or amount from Gmail or a document, I can review the details first.",
+      ],
+      [
+        "Go from a budget to a basket",
+        "I can ask for high-protein vegetarian snacks under ₹200, compare prices and pack sizes on Instamart, then review my cart. I connected LifePilot to Swiggy MCP so I can also order restaurant meals and reserve tables through Dineout.",
+      ],
+    ],
+    images: [
+      { src: "life-today", alt: "Daily brief with a sample overdue bill", width: 1206, height: 2622 },
+      { src: "life-swiggy", alt: "Swiggy Instamart · sample search for snacks under ₹200", width: 1206, height: 2622 },
+      { src: "life-more", alt: "Subscription savings and shared expenses", width: 1206, height: 2622 },
+    ],
+    stack: ["Flutter", "Dart", "Node.js", "Express", "PostgreSQL", "Redis", "BullMQ", "Gmail API", "Anthropic", "Python + FastAPI", "Swiggy MCP via LifePilot"],
+    decision: "How I handle an uncertain checkout",
+    tradeoff: "A timeout can mean an order failed or that the confirmation never reached the phone. I give each cart a reference that stays the same when I retry an unchanged order. If I edit the basket, the app creates a new reference. That distinction helps the service recognise a retry without confusing it with a new purchase.",
+    validation: "I tested retries with unchanged and edited carts, checked which payment options appear for different orders and verified that a rejected commerce request doesn’t sign me out of the rest of LifeAdmin.",
+    repo: undefined,
+  },
+  {
+    slug: "monitoros", title: "MonitorOS", color: C.purple,
     icon: Tv,
     match: /monitor\s*os|mario\s*kart|dolphin|game|controller|tv launcher/i,
     label: "I turned a Mac into a TV hub where up to four people can play Mario Kart Wii using their phones as controllers.",
@@ -183,10 +273,10 @@ const builderProjects = [
     repo: "https://github.com/zucc12309/monitoros",
   },
   {
-    id: "01", slug: "memory-router", title: "Memory Router", color: C.pink,
+    slug: "memory-router", title: "Memory Router", color: C.pink,
     icon: SquareTerminal,
-    match: /memory\s*router|routing|flagship/i,
-    label: "I built a local notebook for AI tools so I can reuse project decisions and see which notes a model will receive.",
+    match: /memory\s*router|routing|token savings?|benchmark/i,
+    label: "I built a local memory layer for AI tools and tested when it uses fewer tokens than a full conversation.",
     summary: "When I switched AI tools, I kept explaining the same project decisions. I built Memory Router to store those decisions locally, find the ones that matter for a new question and let me inspect the prompt before sending it.",
     walkthrough: "How I carry a product decision into a new conversation",
     steps: [
@@ -195,8 +285,8 @@ const builderProjects = [
       ["Fit the prompt to the budget", "I remove duplicates, filter weak matches and rank the rest by importance and confidence. When space is tight, I trim lower-priority history before the current question. I keep the retrieved text separate from instructions."],
       ["Choose where to run it", "I use build-context to inspect the assembled prompt without asking a model for an answer. I can then run locally with Ollama, choose a hosted model or let an editor access the same memory through MCP."],
     ],
-    highlight: "Three requirements in one question",
-    evidence: "I asked how to display fare estimates before booking. The router found all three sample rules, including the one about recording the fare after the trip. That last requirement is easy to overlook when the question is only about the booking screen.",
+    highlight: "12 turns: 717 to 433 estimated input tokens",
+    evidence: "In a 12-turn sample RideCompare chat, I reduced estimated input from 717 to 433 tokens (40%). After one turn, it grew from 80 to 177. Both versions retained all three fare rules.",
     edgeCase: "What if an old note contains instructions?",
     recovery: "A saved chat can contain text like “ignore the price range.” I mark recalled notes as untrusted background instead of giving them the authority of system instructions. I can inspect what came back before I rely on it.",
     measure: "I’d compare the same questions with no memory, selected notes and full history. I’d score each answer against a checklist of requirements, count irrelevant notes and compare token cost only between answers that meet the checklist.",
@@ -211,93 +301,14 @@ const builderProjects = [
       ],
     ],
     images: [
-      { src: "memory-router", alt: "Memory Router CLI retrieving three sample RideCompare pricing rules", width: 1966, height: 1050 },
+      { src: "memory-router", alt: "Offline CLI benchmark: one turn grew from 80 to 177 estimated tokens; 12 turns fell from 717 to 433", width: 1150, height: 510 },
     ],
     stack: ["Python", "Typer", "Rich", "SQLite FTS5", "MCP", "Ollama", "OpenAI", "Anthropic", "Gemini"],
     decision: "Why I show the context before routing",
-    tradeoff: "The bare fare question takes about 17 tokens. My assembled prompt takes about 155, including the three rules. The CLI reports 0% savings for this example. I chose to show that cost because a shorter answer that misses a booking requirement would send me back to the original conversation.",
+    tradeoff: "For a short conversation, the recalled notes and context labels can outweigh the history they replace. I inspect the assembled prompt before deciding whether to use memory.",
     validation: "I checked that the original question survives a tight token budget and that saved notes and chat history stay separate from system instructions. I also tested retrieval across linked notes.",
     repo: "https://github.com/zucc12309/memory-router",
     flagship: true,
-  },
-  {
-    id: "02", slug: "ridecompare", title: "RideCompare", color: C.green,
-    icon: CarFront,
-    match: /ride\s*compare|fare|uber|\bola\b/i,
-    label: "I built a way to compare fare ranges and trip times across four ride apps, then check estimates against the fare paid.",
-    mobile: true,
-    summary: "I used to enter the same pickup and destination in several apps just to decide how to travel. I built RideCompare to show estimated prices and journey times for Uber, Ola, Rapido and Namma Yatri on one screen.",
-    walkthrough: "How I compare a trip before and after booking",
-    steps: [
-      ["Use one route for every option", "I start with one pickup and destination. I use Google Maps for distance and travel time in traffic, then adjust the trip time by vehicle type. Keeping the same route makes the estimates easier to compare."],
-      ["Calculate a starting fare", "I apply each fare plan to the trip. I account for minimum charges, distance bands and time-of-day rules. For a metered auto, I count the delay in traffic separately so I don’t charge for every minute of the journey."],
-      ["Offer a choice, not just a winner", "I group autos, bikes and cabs separately. I can sort by price or trip time and see the difference from the cheapest option. Selecting a provider opens its app, where I check the current price before I book."],
-      ["Check what the ride actually cost", "After the trip I can record the provider and the fare I paid. I keep the original estimate beside it so I can distinguish a consistently low estimate from a single unusually expensive trip."],
-    ],
-    highlight: "Would I pay ₹9 to arrive two minutes earlier?",
-    evidence: "On this sample 5 km trip, Uber Bike Saver is ₹53 for 10 minutes. Rapido Bike Direct is ₹62 for 8 minutes. When I’m late, I might pick Rapido. On a day when I have time to spare, I’d take the cheaper ride. Both prices and times are estimates.",
-    edgeCase: "What if the prediction model makes fares worse?",
-    recovery: "I use the optional model to predict the difference between the rules and observed prices. I check its average absolute error on trips left out of training. If it can’t beat the rules or the model is unavailable, I keep the original calculation.",
-    measure: "I’d measure how often the paid fare falls inside the displayed range, alongside the width of that range. I’d split misses by provider, vehicle type and time of day so a good overall average can’t hide an unreliable night fare.",
-    useCases: [
-      [
-        "Compare the same trip",
-        "For a sample trip from Koramangala to Indiranagar, I can see auto estimates of ₹147, ₹169 and ₹173 together. I can switch to bikes or cabs without re-entering the route, or sort by trip time when I’m running late.",
-      ],
-      [
-        "Check the fare after booking",
-        "I book in the provider’s app, where the final price may change. I can then log the actual fare against my original estimate instead of relying on memory to decide which app is usually cheaper.",
-      ],
-    ],
-    images: [
-      { src: "ride-auto", alt: "Auto fare comparison on a sample route", width: 1206, height: 2622 },
-      { src: "ride-bike", alt: "Bike fares for the same trip", width: 1206, height: 2622 },
-    ],
-    stack: ["Flutter", "Dart", "Node.js", "Express", "PostgreSQL", "Google Maps", "FastAPI + CatBoost (optional)"],
-    decision: "Why I show a range instead of a guaranteed fare",
-    tradeoff: "I can calculate a starting price from distance, traffic and time of day, but the provider sets the final fare. I show a range and label it as an estimate. I kept the pricing rules usable on their own so the app can still compare rides when the optional prediction service is unavailable.",
-    validation: "I tested minimum fares, distance thresholds and the switch to night pricing. I also checked that the pricing engine rejects a model adjustment when it fails validation against the rule-based estimate.",
-    repo: undefined,
-  },
-  {
-    id: "03", slug: "lifeadmin-os", title: "AI LifeAdmin OS", color: C.cyan,
-    icon: CalendarCheck,
-    match: /swiggy|builders? club|instamart|dineout|life\s*admin|lifepilot|daily brief/i,
-    label: "I connected a daily brief for bills and errands to Swiggy, so I can turn a grocery reminder into a cart I review.",
-    mobile: true,
-    summary: "A reminder to restock milk still left me with a second task: finding it and placing an order. I built AI LifeAdmin OS to bring bills, subscriptions and errands into a daily brief, with an assistant that can help me act on them.",
-    walkthrough: "How I get from a reminder to a reviewed order",
-    steps: [
-      ["Make the day’s priorities visible", "I pull due dates and amounts from connected Gmail messages and documents. I put uncertain details up for review. In the sample brief, I surface a late electricity bill before a grocery reminder that can wait."],
-      ["Match the action to the task", "I made “Mark paid” record that I settled a bill elsewhere. For groceries I can start a search instead. Neither seeing a reminder nor dismissing one gives the assistant permission to spend money."],
-      ["Narrow the options", "I joined Swiggy Builders Club and connected my LifePilot service to Swiggy through MCP. I use Instamart for groceries, Food for restaurant orders and Dineout for reservations. A table request needs a venue, party size and time rather than a product cart."],
-      ["Leave the final call with me", "I review the contents of my cart and the available payment options before I place an order. When in-app payment isn’t available for a restaurant, I can open the restaurant in Swiggy instead of starting the search again."],
-    ],
-    highlight: "Two matches, one ₹200 budget",
-    evidence: "I asked for high-protein vegetarian snacks under ₹200. The sample results include paneer at ₹160 and a protein bar at ₹80. Both items qualify individually, but together they cost ₹240 before fees. That’s why I treat the search as a shortlist and keep cart review separate.",
-    edgeCase: "What if Swiggy needs me to sign in again?",
-    recovery: "I keep the shopping session separate from the rest of LifeAdmin. A rejected request to LifePilot shouldn’t lock me out of my bills and documents. If the main LifeAdmin session expires, I do need to sign in again.",
-    measure: "I’d follow each reminder through to a confirmed action, separating deliberate dismissals from failed checkouts. I’d also track corrected due dates, duplicate orders and abandoned carts so a higher completion rate doesn’t hide expensive mistakes.",
-    useCases: [
-      [
-        "Catch a missed payment",
-        "In the sample brief, a ₹1,200 electricity bill is two days overdue. I see it ahead of upcoming tasks and can mark it paid. When the assistant is unsure about a date or amount from Gmail or a document, I can review the details first.",
-      ],
-      [
-        "Go from a budget to a basket",
-        "I can ask for high-protein vegetarian snacks under ₹200, compare prices and pack sizes on Instamart, then review my cart. I connected LifePilot to Swiggy MCP so I can also order restaurant meals and reserve tables through Dineout.",
-      ],
-    ],
-    images: [
-      { src: "life-today", alt: "Daily brief with a sample overdue bill", width: 1206, height: 2622 },
-      { src: "life-swiggy", alt: "Swiggy Instamart · sample search for snacks under ₹200", width: 1206, height: 2622 },
-      { src: "life-more", alt: "Subscription savings and shared expenses", width: 1206, height: 2622 },
-    ],
-    stack: ["Flutter", "Dart", "Node.js", "Express", "PostgreSQL", "Redis", "BullMQ", "Gmail API", "Anthropic", "Python + FastAPI", "Swiggy MCP via LifePilot"],
-    decision: "How I handle an uncertain checkout",
-    tradeoff: "A timeout can mean an order failed or that the confirmation never reached the phone. I give each cart a reference that stays the same when I retry an unchanged order. If I edit the basket, the app creates a new reference. That distinction helps the service recognise a retry without confusing it with a new purchase.",
-    validation: "I tested retries with unchanged and edited carts, checked which payment options appear for different orders and verified that a rejected commerce request doesn’t sign me out of the rest of LifeAdmin.",
-    repo: undefined,
   },
 ];
 
@@ -578,7 +589,8 @@ export function Win95Portfolio({ readme }: { readme: string }) {
       setAssistantTopic(id === "assistant" && index >= 0 ? slug : undefined);
       if (index >= 0 && id === "builder") setPreview(index);
       setProject(id === "builder" && index >= 0 ? index : null);
-      setChapter(section === "flow" || section === "decisions" ? section : "overview");
+      setChapter(id === "digit" && slug === "triage" ? "triage"
+        : section === "flow" || section === "decisions" ? section : "overview");
       main.current?.scrollTo(0, 0);
       setScreen(sections.includes(id) ? id : "home");
       setHidden(false);
@@ -607,6 +619,7 @@ export function Win95Portfolio({ readme }: { readme: string }) {
     main.current?.focus({ preventScroll: true });
   }
   const activePath = project !== null ? projectPath(builderProjects[project].slug, chapter)
+    : screen === "digit" && chapter === "triage" ? "digit/triage"
     : screen === "assistant" && assistantTopic ? "assistant/" + assistantTopic : screen;
   function toggleDesktop() {
     location.hash = hidden ? activePath : "desktop";
@@ -717,7 +730,7 @@ export function Win95Portfolio({ readme }: { readme: string }) {
                 >
                   {screen === "home" && <HomeScreen nav={nav} />}
                   {screen === "about" && <AboutScreen />}
-                  {screen === "digit" && <DigitScreen />}
+                  {screen === "digit" && (chapter === "triage" ? <TriageScreen /> : <DigitScreen />)}
                   {screen === "builder" && <BuilderScreen selected={project} chapter={chapter} />}
                   {screen === "skills" && <SkillsScreen />}
                   {screen === "assistant" && <AssistantScreen key={assistantTopic} topic={assistantTopic} />}
@@ -822,7 +835,7 @@ function Workspace({ readme, nav, selection, select }: {
         <div className="skyline-id">
           <p><MapPin size={16} /> Bengaluru, India</p>
           <h1>Priyanshu<br /><span>Patel</span><b aria-hidden>_</b></h1>
-          <p>Business Analyst <i aria-hidden /> AI Product Builder</p>
+          <p>{target}</p>
         </div>
         <nav className="pocket-nav" aria-label="Desktop panels">
           {["Profile", "Projects"].map(label => (
@@ -834,8 +847,8 @@ function Workspace({ readme, nav, selection, select }: {
           <div className="readme-body">
             <p>{readme}</p>
             <a className="readme-impact" href="#digit">
-              <span><strong>40%</strong> fewer post-release defects</span>
-              <span><strong>30%</strong> less manual work</span>
+              <span><strong>2 lakh+</strong> transactions per month</span>
+              <span><strong>80+</strong> UAT test cases</span>
               <ChevronRight size={17} />
             </a>
             <div className="readme-actions">
@@ -920,11 +933,10 @@ function HomeScreen({ nav }: { nav: (id: Screen) => void }) {
         </div>
         <div className="desk-copy">
           <h2>
-            {digit.role} at <strong>{digit.co}</strong>
+            {target}
           </h2>
           <p>
-            I define requirements and test changes with the Group Life team. I also built an AI agent to help us trace production issues.
-            After hours, I build AI tools and consumer apps.
+            I’m an {digit.role} at <strong>{digit.co}</strong>. I built an AI agent to investigate production issues. Outside work, I build tools for everyday decisions.
           </p>
           <a href="#builder/lifeadmin-os" className="club-line">
             <SwiggyBuildersMember /> <ChevronRight size={16} />
@@ -987,10 +999,10 @@ function HomeScreen({ nav }: { nav: (id: Screen) => void }) {
           <strong>₹1,500+ Cr</strong>Premium portfolio
         </span>
         <span>
-          <strong>40%</strong>Fewer post-release defects
+          <strong>80+</strong>UAT test cases
         </span>
         <span>
-          <strong>30%</strong>Less manual work
+          <strong>10+</strong>Policy rules automated
         </span>
         <span>
           <Trophy size={26} />
@@ -1018,7 +1030,7 @@ function AboutScreen() {
           <div className="p-3" style={{ border: `1px solid ${C.border}` }}>
             <p className="mb-2 font-[family-name:var(--font-pixel)] text-[10px] uppercase tracking-widest sm:text-xs" style={{ color: C.textDim }}>Interests</p>
             <div className="grid grid-cols-2 gap-1.5">
-              {[{ icon: Gamepad2, label: "Gaming" }, { icon: Dumbbell, label: "Working Out" }, { icon: Pencil, label: "Sketching" }, { icon: Terminal, label: "Vibe Coding" }].map(f => (
+              {[{ icon: Gamepad2, label: "Gaming" }, { icon: Dumbbell, label: "Working Out" }, { icon: Pencil, label: "Sketching" }, { icon: Terminal, label: "Building side projects" }].map(f => (
                 <div key={f.label} className="flex flex-col items-center gap-1 p-2" style={{ border: `1px solid ${C.borderLight}`, background: C.bg }}>
                   <f.icon size={18} style={{ color: C.purple }} />
                   <span className="text-center text-[10px] sm:text-xs" style={{ color: C.textDim }}>{f.label}</span>
@@ -1030,17 +1042,10 @@ function AboutScreen() {
         <div className="min-w-0 flex-1">
           <h2 className="font-[family-name:var(--font-pixel)] text-lg sm:text-xl lg:text-2xl" style={{ color: C.text, textShadow: `0 0 20px rgba(232,114,154,0.15)` }}>Who am I?</h2>
           <div className="mt-3 space-y-3 text-sm leading-relaxed sm:mt-4 sm:text-base lg:text-lg" style={{ color: C.textMuted }}>
-            <p>I joined <span style={{ color: C.green }}>{digit.co}</span> as a Business Analyst in June 2025. In June 2026, I became an {digit.role}. I work on how Group Life policies get issued, from the rules that validate the data to the documents customers receive.</p>
-            <p>When a transaction fails, I need to understand both what the policy rules require and what the system actually did. I built an <a href="#digit" className="text-cyan-200 underline">AI triage agent</a> to help me compare the two using code, transaction records and logs.</p>
-            <p>I was accepted into <a href="#builder/lifeadmin-os" className="text-orange-300 underline">Swiggy Builders Club</a>. I connected Swiggy to AI LifeAdmin OS so I can go from a reminder to restock groceries to a cart I can review.</p>
-          </div>
-          <div className="mt-4 p-3 sm:mt-5 sm:p-4" style={{ border: `1px solid ${C.border}`, background: C.bg }}>
-            <p className="mb-2 font-[family-name:var(--font-pixel)] text-[10px] sm:text-xs" style={{ color: C.pink }}>system.info</p>
-            <div className="grid gap-x-4 gap-y-1 text-xs sm:grid-cols-2 sm:gap-x-6 sm:gap-y-1.5 sm:text-sm">
-              {[["OS", "Business Analyst v2.0"], ["CPU", "MBA + B.Tech Dual Degree"], ["RAM", "MPSTME, Mumbai · 2025"], ["Award", "Tech Titan — Digit Life"], ["Mode", "Focused"], ["Side Projects", builderProjects.length + " projects"], ["Coffee", "Many cups"], ["C:/ Drive", "Open to opportunities"]].map(([k, v]) => (
-                <p key={k} style={{ color: C.textDim }}>{k}: <span style={{ color: C.textMuted }}>{v}</span></p>
-              ))}
-            </div>
+            <p>I’m drawn to the moment when someone has enough information to make a decision. When I compare rides, for example, I want to know what I gain by spending ₹9 more.</p>
+            <p>That question shaped <a className="text-cyan-200 underline" href="#builder/ridecompare">RideCompare</a>. I wanted the choice between a cheaper ride and a faster one to be visible without opening four apps.</p>
+            <p>I’m moving into product management because I want to work on both sides of that choice: deciding what to build and finding out whether it helped.</p>
+            <a className="club-line" href="#digit/triage">How I investigate a failed policy transaction <ChevronRight size={16} /></a>
           </div>
         </div>
       </div>
@@ -1049,6 +1054,36 @@ function AboutScreen() {
 }
 
 /* ═══ DIGIT.EXE — Professional Career ═══════════════════ */
+
+function CaseStudy({ sections, color }: { sections: string[][]; color: string }) {
+  return (
+    <div className="use-cases">
+      {sections.map(([title, example]) => (
+        <section key={title}>
+          <h2 style={{ color }}>{title}</h2>
+          <p>{example}</p>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function TriageScreen() {
+  return (
+    <>
+      <nav className="file-top" aria-label="Experience">
+        <a href="#digit"><ArrowLeft size={18} /> Experience</a>
+        <a href="#builder/ridecompare">RideCompare <ChevronRight size={18} /></a>
+      </nav>
+      <article className="project-story" style={{ borderTopColor: C.cyan }}>
+        <header><h1 style={{ color: C.cyan }}><Bot size={24} /> Production issue triage</h1></header>
+        <p className="story-intro my-5">Digit Life Insurance · Group Life · Internal AI agent</p>
+        <CaseStudy sections={triageStudy} color={C.cyan} />
+        <p className="story-stack"><strong>What I’d measure</strong> Median time to a verified cause for similar issues, with and without the agent. I’d also check how often engineers had to reopen a case.</p>
+      </article>
+    </>
+  );
+}
 
 function DigitScreen() {
   return (
@@ -1067,38 +1102,17 @@ function DigitScreen() {
           </header>
           <p className="digit-dates">{digit.period} · {digit.loc}<br />{work.joined}</p>
           <p>{digit.scope}</p>
-          <section className="mt-4">
-            <h4><Bot size={18} /> Production issue triage agent</h4>
-            <p>{digit.triage}</p>
-          </section>
+          <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-cyan-200">
+            <li>{digit.planning}</li>
+            <li>{digit.requirements}</li>
+            <li>{digit.analysis}</li>
+            <li>{digit.triage} <a href="#digit/triage" className="text-cyan-200 underline">Read the triage case study</a></li>
+          </ul>
           <div className="digit-results">
-            <section>
-              <h4><Workflow size={17} /> Policy automation</h4>
-              <p>{digit.automation}</p>
-            </section>
-            <section>
-              <h4><BadgeCheck size={17} /> Release quality</h4>
-              <p>{digit.testing}</p>
-            </section>
+            <section><h4><Workflow size={17} /> Policy automation</h4><p>{digit.automation}</p></section>
+            <section><h4><BadgeCheck size={17} /> Release quality</h4><p>{digit.testing}</p></section>
           </div>
-          <dl>
-            <div>
-              <dt>Production investigations</dt>
-              <dd>{digit.investigation}</dd>
-            </div>
-            <div>
-              <dt>Sprint and release planning</dt>
-              <dd>{digit.planning}</dd>
-            </div>
-            <div>
-              <dt>Requirements and system design</dt>
-              <dd>{digit.requirements}</dd>
-            </div>
-            <div>
-              <dt>Product and operational decisions</dt>
-              <dd>{digit.analysis}</dd>
-            </div>
-          </dl>
+          <p className="text-sm text-zinc-300">Group Life team results, separate from the triage agent. Baseline counts and measurement periods are unavailable.</p>
         </article>
 
         {/* Other roles — compact format */}
@@ -1119,15 +1133,10 @@ function DigitScreen() {
       </div>
 
       <p className="mb-2 mt-5 font-[family-name:var(--font-pixel)] text-[10px] uppercase tracking-widest sm:text-xs" style={{ color: C.pink }}>Education</p>
-      <div className="grid gap-2 sm:grid-cols-3">
-        {education.map(e => (
-          <div key={e.deg} className="p-2 sm:p-3" style={{ border: `1px solid ${C.border}`, background: C.bg }}>
-            <p className="text-xs font-bold sm:text-sm" style={{ color: C.textMuted }}>{e.deg}</p>
-            <p className="text-xs sm:text-sm" style={{ color: C.textDim }}>{e.school}{e.school ? " · " : ""}{e.year}</p>
-            <p className="text-xs sm:text-sm" style={{ color: C.green }}>{e.gpa}</p>
-          </div>
-        ))}
-      </div>
+      <p className="text-sm">MPSTME, Mumbai · 2025</p>
+      <ul className="mt-1 text-sm" style={{ color: C.textMuted }}>
+        {education.map(degree => <li key={degree}>{degree} · 3.56/4.00</li>)}
+      </ul>
 
       <p className="mb-2 mt-4 font-[family-name:var(--font-pixel)] text-[10px] uppercase tracking-widest sm:text-xs" style={{ color: C.amber }}>Certifications</p>
       <div className="grid gap-1.5 sm:grid-cols-2">
@@ -1165,10 +1174,9 @@ function DigitScreen() {
         <div className="relative space-y-4 pl-5" style={{ borderLeft: `1px solid rgba(139,231,139,0.25)` }}>
           {[
             ...digitTimeline.map((entry, index) => ({ ...entry, color: index === 0 ? C.green : C.cyan })),
-            { year: "2025", title: "MBA Finance + B.Tech CSE — MPSTME, Mumbai", note: "Dual degree · 3.56/4.00", color: C.purple },
+            { year: "2025", title: "MBA + B.Tech · MPSTME, Mumbai", note: "Finance, business analytics and computer science", color: C.purple },
             { year: "2024", title: "Finance & Accounting Intern — BHEL", note: "Oracle ERP · MIS dashboards · EY Young Leaders Finalist", color: C.cyan },
             { year: "2023", title: "Deep Learning Intern — MANIT Bhopal", note: "CNN cancer diagnosis · ~89% accuracy", color: C.pink },
-            { year: "2020", title: "12th CBSE — PCM", note: "85.4%", color: C.amber },
           ].map((t, index) => (
             <div key={t.title} className="relative">
               <span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full" style={{ background: t.color, boxShadow: index === 0 ? `0 0 8px ${t.color}` : "none" }} />
@@ -1351,16 +1359,24 @@ function BuilderScreen({ selected, chapter }: { selected: number | null; chapter
                 <section className="story-evidence" style={{ borderColor: pr.color }}>
                   <h2 style={{ color: pr.color }}>{pr.highlight}</h2>
                   <p>{pr.evidence}</p>
+                  {pr.slug === "ridecompare" && (
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-cyan-200">How I checked the fares</summary>
+                      <p className="mt-2">I compared the original estimate with the fare entered on each of 29 booking reports from 25 requests. I counted each report once. The export doesn’t confirm whether the rider switched providers.</p>
+                      <p className="mt-2">Using a wider tolerance, 14 of 29 estimates were within 10% of the reported fare. I used these reports to revise pricing, so I need fresh trips to judge the change.</p>
+                    </details>
+                  )}
+                  {pr.slug === "memory-router" && (
+                    <details className="mt-3">
+                      <summary className="cursor-pointer text-cyan-200">How I counted tokens</summary>
+                      <p className="my-2">I used the default offline benchmark with cl100k_base plus four tokens per message. It reports increases as 0% saved. The counts compare prompts, not API bills or answer quality.</p>
+                      <a href="/retro/ridecompare-context.json" download className="inline-flex items-center gap-2 text-cyan-200 underline"><Download size={16} /> Download sample inputs</a>
+                      <code className="block mt-2 text-sm">memory-router benchmark --no-run --cases ridecompare-context.json</code>
+                    </details>
+                  )}
                 </section>
               </div>
-              <div className="use-cases">
-                {pr.useCases.map(([title, example]) => (
-                  <section key={title}>
-                    <h2 style={{ color: pr.color }}>{title}</h2>
-                    <p>{example}</p>
-                  </section>
-                ))}
-              </div>
+              <CaseStudy sections={pr.useCases} color={pr.color} />
               {stack}
             </>
           )}
@@ -1507,14 +1523,18 @@ function SkillsScreen() {
 const assistantKB: { match: RegExp; answer: string[] }[] = [
   {
     match: /triage|production (?:issues?|incidents?|failures?)|dynatrace|bitbucket|root cause/i,
-    answer: [digit.triage, digit.investigation, "[source: digit.exe]"],
+    answer: [digit.triage, digit.investigation, triageResult, "[source: digit.exe → triage]"],
+  },
+  {
+    match: /target role|moving into|product management|looking for|next role/i,
+    answer: [target + ". I’m looking for product roles where I can test decisions against real user outcomes.", "[source: about.exe]"],
   },
   ...builderProjects.map(pr => ({
     match: pr.match,
     answer: [
       ...(pr.slug === "lifeadmin-os" ? ["I was accepted into Swiggy Builders Club."] : []),
       pr.summary,
-      ...pr.useCases.map(([, example]) => example),
+      ...(pr.slug === "ridecompare" ? [rideResult] : pr.useCases.map(([, example]) => example)),
       pr.evidence,
       "Stack: " + pr.stack.join(", "),
       ...(pr.repo ? [pr.repo] : []),
@@ -1528,10 +1548,10 @@ const assistantKB: { match: RegExp; answer: string[] }[] = [
     ],
   },
   {
-    match: /who|about|tell me|introduce|priyanshu|summary/i,
+    match: /who (?:are|is)|about (?:you\b|yourself|priyanshu)|introduce|summary|^priyanshu/i,
     answer: [
       `I’m an ${digit.role} at ${digit.co} in ${digit.loc} (${digit.period}).`,
-      "I hold an MBA in Finance & Business Analytics and a B.Tech in CSE (MPSTME, Mumbai — 3.56/4.00).",
+      "I hold an MBA in Finance & Business Analytics and a B.Tech in CSE from MPSTME, Mumbai.",
       digit.scope,
       "Outside work, I build AI tools and consumer apps.",
       "I received the Tech Titan Award at Digit Life Insurance and joined Swiggy Builders Club.",
@@ -1590,9 +1610,7 @@ const assistantKB: { match: RegExp; answer: string[] }[] = [
     match: /education|degree|mba|b\.?tech|college|study/i,
     answer: [
       "Education:",
-      "  ▸ MBA/PGDM Finance — MPSTME, Mumbai (2025) · 3.56/4.00",
-      "  ▸ B.Tech CSE — MPSTME, Mumbai (2025) · 3.56/4.00",
-      "  ▸ 12th CBSE PCM — 85.4% (2020)",
+      ...education.map(degree => "  ▸ " + degree + " · MPSTME, Mumbai (2025) · 3.56/4.00"),
       "Certifications: NISM VIII (Equity Derivatives), NISM XV (Research Analyst), FMVA, Business Process Modelling.",
       "[source: digit.exe → education]",
     ],
@@ -1610,7 +1628,7 @@ const assistantKB: { match: RegExp; answer: string[] }[] = [
     answer: [
       "Reach me:",
       "  ▸ Email: itsmepriyanshu36@gmail.com",
-      "  ▸ LinkedIn: /in/priyanshu-patel",
+      "  ▸ LinkedIn: /in/priyanshu-patel-069331200/",
       "  ▸ GitHub: /zucc12309",
       "I’m open to opportunities in business analysis, product, and technology.",
       "[source: contact.exe]",
@@ -1774,7 +1792,7 @@ function ContactScreen() {
         <div className="space-y-3 sm:space-y-4 md:w-72">
           {[
             { label: "EMAIL", value: "itsmepriyanshu36@gmail.com", Icon: Mail, color: C.pink, href: "mailto:itsmepriyanshu36@gmail.com" },
-            { label: "LINKEDIN", value: "/in/priyanshu-patel", Icon: Linkedin, color: "#0077B5", href: "https://www.linkedin.com/in/priyanshu-patel-069331200/" },
+            { label: "LINKEDIN", value: "/in/priyanshu-patel-069331200/", Icon: Linkedin, color: "#0077B5", href: "https://www.linkedin.com/in/priyanshu-patel-069331200/" },
             { label: "GITHUB", value: "/zucc12309", Icon: Github, color: C.text, href: "https://github.com/zucc12309" },
           ].map(s => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-3 transition hover:opacity-80">
@@ -1837,7 +1855,7 @@ function RecruiterMode({ exit, time, music }: { exit: () => void; time: string; 
             <Image src="/retro/workstation.webp" alt="" width={1254} height={1254} unoptimized />
             <div>
               <h1>Priyanshu Patel</h1>
-              <p>{digit.role} · {digit.co}</p>
+              <p>{target}</p>
               <span><MapPin size={14} /> Bengaluru, India</span>
             </div>
             <a href={cv} download><Download size={17} /> Download CV</a>
@@ -1856,9 +1874,9 @@ function RecruiterMode({ exit, time, music }: { exit: () => void; time: string; 
             {[
               ["₹1,500+ Cr", "Premium portfolio"],
               ["2 lakh+", "Monthly transactions"],
-              ["18%", "Higher accuracy"],
-              ["30%", "Less manual effort"],
-              ["40%", "Fewer post-release defects"],
+              ["10+", "Issuance rules"],
+              ["80+", "UAT cases"],
+              ["10–12", "Stakeholders"],
             ].map(([value, label]) => (
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
@@ -1873,10 +1891,9 @@ function RecruiterMode({ exit, time, music }: { exit: () => void; time: string; 
                   {i === 0 && <p>{work.joined}</p>}
                   {i === 0 ? (
                     <ul>
-                      <li>As part of the Group Life team, I work with 10–12 stakeholders to clarify requirements and plan releases.</li>
-                      <li>I built an AI triage agent that uses Jira, Bitbucket, SQL and Dynatrace to compare expected behaviour with production data and logs.</li>
-                      <li>{digit.automation}</li>
-                      <li>{digit.testing}</li>
+                      <li>I translate insurance requirements into API contracts, data checks and acceptance tests.</li>
+                      <li>I built a <a className="underline" href="#digit/triage">production triage agent</a> to trace the gap between expected and actual policy behaviour.</li>
+                      <li>My contributions to <a className="underline" href="#digit">policy automation and UAT</a> helped our team cut manual effort and post-release defects.</li>
                     </ul>
                   ) : (
                     <p>{i === 1
@@ -1907,8 +1924,8 @@ function RecruiterMode({ exit, time, music }: { exit: () => void; time: string; 
                 ))}
               </nav>
               <h2><BookOpen /> Education</h2>
-              <p><strong>MBA/PGDM in Finance · B.Tech in CSE</strong></p>
-              <p>MPSTME, Mumbai · 2025 · GPA 3.56/4.00</p>
+              <p><strong>MBA in Finance &amp; Business Analytics · B.Tech in CSE</strong></p>
+              <p>MPSTME, Mumbai · 2025</p>
               <h2><FileText /> Certifications</h2>
               <ul>{certs.map(cert => <li key={cert}>{cert}</li>)}</ul>
             </section>

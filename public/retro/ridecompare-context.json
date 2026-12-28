@@ -1,0 +1,178 @@
+[
+  {
+    "name": "1 turn",
+    "description": "Illustrative RideCompare design discussion; same question and three saved notes.",
+    "query": "What fare rules should RideCompare use before booking and after a ride?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What must we show before booking a RideCompare trip?"
+      },
+      {
+        "role": "assistant",
+        "content": "Label unconfirmed prices as estimates. Show the fare range with journey time. Record the final fare after the ride. These three rules keep the comparison honest even if the price changes when a rider opens the provider app."
+      }
+    ],
+    "memories": [
+      {
+        "content": "Label unconfirmed prices as estimates.",
+        "concepts": [
+          "ridecompare",
+          "fare",
+          "ride",
+          "booking"
+        ]
+      },
+      {
+        "content": "Show the fare range with journey time.",
+        "concepts": [
+          "ridecompare",
+          "fare",
+          "ride",
+          "booking"
+        ]
+      },
+      {
+        "content": "Record the final fare after the ride.",
+        "concepts": [
+          "ridecompare",
+          "fare",
+          "ride",
+          "booking"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "12 turns",
+    "description": "Illustrative RideCompare design discussion; same question and three saved notes.",
+    "query": "What fare rules should RideCompare use before booking and after a ride?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What must we show before booking a RideCompare trip?"
+      },
+      {
+        "role": "assistant",
+        "content": "Label unconfirmed prices as estimates. Show the fare range with journey time. Record the final fare after the ride. These three rules keep the comparison honest even if the price changes when a rider opens the provider app."
+      },
+      {
+        "role": "user",
+        "content": "Which rides are we comparing first?"
+      },
+      {
+        "role": "assistant",
+        "content": "Start with Uber, Ola, Rapido and Namma Yatri. Use one pickup and destination for all providers. If a provider doesn't support a category, don't invent a price to fill the empty space. Keep the remaining results in their original categories."
+      },
+      {
+        "role": "user",
+        "content": "Should a short bike ride be ranked above an auto?"
+      },
+      {
+        "role": "assistant",
+        "content": "Group by vehicle type. A fast bike ride can't replace an auto for a passenger carrying groceries. Within each group, offer sorts by fare and trip time so the rider can decide which compromise matters."
+      },
+      {
+        "role": "user",
+        "content": "Where does trip duration come from?"
+      },
+      {
+        "role": "assistant",
+        "content": "Request distance and travel time for the same route, then account for vehicle type. Keep these distinct from pickup time. A short pickup can still leave someone sitting in traffic for most of the trip."
+      },
+      {
+        "role": "user",
+        "content": "How do we handle local fare plans?"
+      },
+      {
+        "role": "assistant",
+        "content": "Start with a minimum price and charge by distance band. Check trips right below, exactly at and just above the threshold. A longer route shouldn't become cheaper just because it crossed a band."
+      },
+      {
+        "role": "user",
+        "content": "Why did the estimates look high on evening auto rides?"
+      },
+      {
+        "role": "assistant",
+        "content": "A dynamic surge rule can overstate metered fares. Instead of charging by the minute for the whole journey, count the delay relative to free-flow travel. Use a separate night adjustment and evaluate it on later reports."
+      },
+      {
+        "role": "user",
+        "content": "Can we adjust the formula with a model?"
+      },
+      {
+        "role": "assistant",
+        "content": "Predict the residual between the quote and the reported amount instead of replacing the fare rules. Keep newer trips out of training and compare the mean absolute error against the unadjusted prices. If the model performs worse, keep the formula."
+      },
+      {
+        "role": "user",
+        "content": "What should happen if an option times out?"
+      },
+      {
+        "role": "assistant",
+        "content": "Keep the other options usable. Make it clear that the missing price is unknown rather than zero. Retrying the failed request shouldn't require the rider to enter their addresses again."
+      },
+      {
+        "role": "user",
+        "content": "How should the rider move into the booking app?"
+      },
+      {
+        "role": "assistant",
+        "content": "Open the selected provider's app and leave the final decision there. A tap on the comparison screen is an intention, not a confirmed booking. A rider may switch providers or decide not to travel."
+      },
+      {
+        "role": "user",
+        "content": "If I paid a different price, how do I report it?"
+      },
+      {
+        "role": "assistant",
+        "content": "Keep the original quote unchanged. Let the rider confirm which option they actually used and enter the amount on the receipt. Only compare like-for-like trips when evaluating how far off the calculation was."
+      },
+      {
+        "role": "user",
+        "content": "What would we look for in a usability session?"
+      },
+      {
+        "role": "assistant",
+        "content": "Watch whether the rider can explain a price difference and identify where booking occurs. Ask them to find the same route again and report what they paid. Note any errors before offering hints."
+      },
+      {
+        "role": "user",
+        "content": "What should we measure after the pricing change?"
+      },
+      {
+        "role": "assistant",
+        "content": "Evaluate a fresh sample of completed rides. Report the sample size, coverage and typical absolute difference. Split the misses by time and vehicle type so frequent bike trips don't hide a problem with autos."
+      }
+    ],
+    "memories": [
+      {
+        "content": "Label unconfirmed prices as estimates.",
+        "concepts": [
+          "ridecompare",
+          "fare",
+          "ride",
+          "booking"
+        ]
+      },
+      {
+        "content": "Show the fare range with journey time.",
+        "concepts": [
+          "ridecompare",
+          "fare",
+          "ride",
+          "booking"
+        ]
+      },
+      {
+        "content": "Record the final fare after the ride.",
+        "concepts": [
+          "ridecompare",
+          "fare",
+          "ride",
+          "booking"
+        ]
+      }
+    ]
+  }
+]
